@@ -2,8 +2,10 @@
 Entry point של האפליקציה - FastAPI
 """
 from fastapi import FastAPI
+from strawberry.fastapi import GraphQLRouter
 from core.config import settings
 from api.users import router as users_router
+from graphql_api.schema import schema
 
 app = FastAPI(
     title=settings.app_name,
@@ -12,6 +14,10 @@ app = FastAPI(
 
 # הכללת routers
 app.include_router(users_router)
+
+# הוספת GraphQL endpoint
+graphql_app = GraphQLRouter(schema, path="/graphql")
+app.include_router(graphql_app)
 
 
 @app.get("/")
